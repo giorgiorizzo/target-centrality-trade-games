@@ -1,0 +1,575 @@
+Implementing Target Eigenvector Centralities through Noncooperative Network Games:
+Theory and an Application to the BACI Trade Network
+(M. Passacantando, F. Raciti, G. Rizzo)
+
+RUN OUTPUT - EXPERIMENT 3.1
+===========================
+
+This file contains the console output of the run of Experiment 3.1 (target centrality obtained by
+decreasing by 10% the centrality of the top-5 EU exporters) on the BACI trade network (sector 870323,
+HS92), produced by the Python code BACI-Nash_exp_plot.py available in this repository. The output reports,
+in this order: the description of the experiment and of the target centrality, the results of the
+coalition game (potential at the equilibrium and at the baseline, price of anarchy), the equilibrium
+flows, the utilities and the multipliers of the members of the coalition (mu_i of the budget constraint,
+pi_i of the centrality constraint, nu_ij of the arcs at the lower bound), and the baseline and target
+centrality of the countries. The data and the parameters common to the four experiments (sector, baseline
+centrality, coalition, parameters of the coalition game) are not repeated here and are reported once in
+the file appendix_tables.txt.
+
+----------------------------------------------------------------------------------------------------
+
+EXPERIMENT 3.1: top-5 EU exporters, -10%
+========================================
+
+ The desired centrality c^des is obtained from c^0 by decreasing by 10% (mu = 0.9) the centrality of the five largest
+ exporters among the members of S (Germany, Slovakia, Sweden, Belgium, Czechia); the mass lost is redistributed over
+ the other 45 countries of the SCC proportionally to c^0 (lambda = 1.035378164 on these countries; no random draw). The
+ vector c^des is not implementable by S: the target used in the coalition game is c^target = c^*, the solution of the
+ target-centrality MIQP, i.e. the implementable centrality vector closest to c^des.
+
+ ||c^0 - c^des||^2 = 0.000413598
+ ||c^* - c^des||^2 = 0.000375835
+ ||c^* - c^0||^2 = 3.67517e-05
+ ||c^target - c^des||_2 = 1.938646e-02
+
+===========================================================================================================================
+RISULTATI DEL GIOCO DI COALIZIONE
+===========================================================================================================================
+ |S| = 24 member(s)
+ P^S(w_S^NE; c) = 36697233336970304.000000
+ P^S(w_S^0)     = 36694679360495248.000000 (baseline: the potential at the baseline is not a maximum) | variation baseline -> NE = +0.0070%
+ Price of Anarchy = W(w^SO)/W(w^NE) = 1.000123
+===========================================================================================================================
+
+===========================================================================================================================
+FLUSSI DEI MEMBRI DELLA COALIZIONE
+===========================================================================================================================
+ Paese i                          Paese j                             w_ij^0 (baseline)     w_ij^NE (ottimo)    Delta_i (%)
+ *Austria                         *Belgium                                   277223.404           212547.011        -23.33%
+ *Austria                         Canada                                      10199.680            16189.622        +58.73%
+ *Austria                         China                                       70396.146           111866.124        +58.91%
+ *Austria                         *Czechia                                    11694.218             8090.208        -30.82%
+ *Austria                         *France                                      9866.983             4588.379        -53.50%
+ *Austria                         *Germany                                   332888.436           367704.640        +10.46%
+ *Austria                         *Hungary                                    36466.388             7294.327        -80.00%
+ *Austria                         *Italy                                      15656.635             3534.506        -77.42%
+ *Austria                         Japan                                       48790.749            58707.888        +20.33%
+ *Austria                         Rep. of Korea                               18645.999            21953.987        +17.74%
+ *Austria                         *Netherlands                                19137.316            16420.995        -14.19%
+ *Austria                         *Poland                                      5310.200             2912.455        -45.15%
+ *Austria                         *Romania                                    72629.723            53076.327        -26.92%
+ *Austria                         India                                        5188.602             2717.725        -47.62%
+ *Austria                         *Slovakia                                   12032.640             7435.495        -38.21%
+ *Austria                         Switzerland                                 24880.753            20677.389        -16.89%
+ *Austria                         United Kingdom                              50390.988            47117.840         -6.50%
+ *Austria                         USA                                        214762.729           273326.671        +27.27%
+ *Belgium                         *Austria                                    25899.821            22720.694        -12.27%
+ *Belgium                         Canada                                      75259.850            81724.651         +8.59%
+ *Belgium                         China                                        8262.615            15365.652        +85.97%
+ *Belgium                         *Czechia                                    10814.400             2165.251        -79.98%
+ *Belgium                         *Denmark                                    33285.960            22835.562        -31.40%
+ *Belgium                         *Finland                                     7476.088             1495.260        -80.00%
+ *Belgium                         *France                                    112249.263            99723.107        -11.16%
+ *Belgium                         *Germany                                   443332.164           458970.264         +3.53%
+ *Belgium                         *Hungary                                    35335.856            26726.535        -24.36%
+ *Belgium                         *Ireland                                    43841.170            35260.212        -19.57%
+ *Belgium                         *Italy                                      79348.453            73406.090         -7.49%
+ *Belgium                         Japan                                       28383.306             5742.927        -79.77%
+ *Belgium                         Rep. of Korea                                6258.879             4845.905        -22.58%
+ *Belgium                         *Lithuania                                   6933.896             2203.356        -68.22%
+ *Belgium                         *Luxembourg                                161356.216           142813.385        -11.49%
+ *Belgium                         *Netherlands                               536101.329           524851.227         -2.10%
+ *Belgium                         *Poland                                     69111.473            68743.502         -0.53%
+ *Belgium                         *Portugal                                  125831.210           109264.151        -13.17%
+ *Belgium                         *Romania                                    33322.468            29644.863        -11.04%
+ *Belgium                         *Slovakia                                   10962.410             9437.800        -13.91%
+ *Belgium                         *Slovenia                                    8650.421             4912.468        -43.21%
+ *Belgium                         *Spain                                      54315.075            50744.398         -6.57%
+ *Belgium                         *Sweden                                    264955.281           164260.986        -38.00%
+ *Belgium                         Switzerland                                  7878.345             3193.308        -59.47%
+ *Belgium                         Türkiye                                      5536.702             5401.179         -2.45%
+ *Belgium                         United Kingdom                             654448.095           866267.800        +32.37%
+ *Belgium                         USA                                        981835.590           998265.803         +1.67%
+ *Bulgaria                        *Germany                                     9801.239             9801.239         +0.00%
+ *Croatia                         *Germany                                    12442.271            12442.271         +0.00%
+ *Czechia                         Azerbaijan                                   5380.500             3371.799        -37.33%
+ *Czechia                         *Austria                                    50562.206            47585.980         -5.89%
+ *Czechia                         *Belgium                                    28092.689            49288.831        +75.45%
+ *Czechia                         *Bulgaria                                   45684.286            36207.482        -20.74%
+ *Czechia                         Colombia                                    18957.316            18004.575         -5.03%
+ *Czechia                         *Croatia                                    21627.458             4624.487        -78.62%
+ *Czechia                         *Denmark                                    60405.038            51070.157        -15.45%
+ *Czechia                         *Estonia                                    28229.801            22536.502        -20.17%
+ *Czechia                         *Finland                                    35367.573            28792.385        -18.59%
+ *Czechia                         *France                                    516418.864           554482.683         +7.37%
+ *Czechia                         Georgia                                      4861.149             5013.883         +3.14%
+ *Czechia                         *Germany                                   826893.737           778069.669         -5.90%
+ *Czechia                         *Hungary                                    18150.045             6952.233        -61.70%
+ *Czechia                         *Italy                                     144663.245           157315.980         +8.75%
+ *Czechia                         *Lithuania                                  12272.673            10060.762        -18.02%
+ *Czechia                         *Luxembourg                                 21649.045            18611.137        -14.03%
+ *Czechia                         Mexico                                      90259.196            47294.083        -47.60%
+ *Czechia                         *Netherlands                                17723.564            23378.392        +31.91%
+ *Czechia                         *Poland                                    320044.425           338042.133         +5.62%
+ *Czechia                         *Romania                                    39254.610            35807.552         -8.78%
+ *Czechia                         *Slovakia                                  101536.610            78621.062        -22.57%
+ *Czechia                         *Slovenia                                   36919.660            30531.412        -17.30%
+ *Czechia                         *Spain                                      52941.961            61761.295        +16.66%
+ *Czechia                         *Sweden                                      5881.025             1178.640        -79.96%
+ *Czechia                         Switzerland                                187415.337           195833.620         +4.49%
+ *Czechia                         Türkiye                                    130935.674           143884.640         +9.89%
+ *Czechia                         Ukraine                                     50355.796            49335.685         -2.03%
+ *Czechia                         United Kingdom                             430285.874           505112.296        +17.39%
+ *Denmark                         *Austria                                     5986.125             3770.252        -37.02%
+ *Denmark                         *Belgium                                    12781.790            13257.609         +3.72%
+ *Denmark                         *France                                      8368.473             8414.245         +0.55%
+ *Denmark                         *Germany                                   283383.221           287201.617         +1.35%
+ *Denmark                         *Netherlands                                80135.071            78530.003         -2.00%
+ *Denmark                         *Spain                                       4695.121             4525.668         -3.61%
+ *Denmark                         Switzerland                                 16500.841            16151.250         -2.12%
+ *Estonia                         *Latvia                                    113907.717           232551.255       +104.16%
+ *Estonia                         *Lithuania                                 148304.423            29660.885        -80.00%
+ *Finland                         China                                        7865.975            11350.350        +44.30%
+ *Finland                         *Estonia                                     8991.907             6313.421        -29.79%
+ *Finland                         *Germany                                   194991.917           197185.626         +1.13%
+ *Finland                         Japan                                       16965.307            14759.053        -13.00%
+ *Finland                         *Latvia                                     18254.670            13089.809        -28.29%
+ *Finland                         *Lithuania                                  20379.601            16436.999        -19.35%
+ *Finland                         *Sweden                                      4985.508             3763.827        -24.50%
+ *Finland                         United Kingdom                              19537.388            21226.431         +8.65%
+ *Finland                         USA                                         98442.332           106289.089         +7.97%
+ *France                          *Austria                                    33162.510            29481.519        -11.10%
+ *France                          *Belgium                                   136738.156           141626.220         +3.57%
+ *France                          Canada                                      30895.872            36617.580        +18.52%
+ *France                          China                                       19132.534            23260.187        +21.57%
+ *France                          Colombia                                     8058.199             6857.297        -14.90%
+ *France                          *Croatia                                     6623.062             4911.423        -25.84%
+ *France                          *Czechia                                     6489.154             3092.215        -52.35%
+ *France                          *Denmark                                    11594.291             9147.933        -21.10%
+ *France                          *Germany                                    78811.259           124329.720        +57.76%
+ *France                          *Ireland                                    55602.603            43164.434        -22.37%
+ *France                          *Italy                                      60967.689            56632.832         -7.11%
+ *France                          Japan                                       19989.633            17149.677        -14.21%
+ *France                          Rep. of Korea                                7905.407             8003.772         +1.24%
+ *France                          *Lithuania                                  20042.071            11490.520        -42.67%
+ *France                          *Luxembourg                                 10086.566             3942.763        -60.91%
+ *France                          Mexico                                       7735.211             8728.668        +12.84%
+ *France                          *Netherlands                                90011.482            81564.350         -9.38%
+ *France                          *Poland                                     26727.486            27176.849         +1.68%
+ *France                          *Portugal                                  240206.223           202898.902        -15.53%
+ *France                          *Romania                                    10331.668             8851.559        -14.33%
+ *France                          *Slovakia                                    4293.431              858.767        -80.00%
+ *France                          *Slovenia                                   12071.360             9937.766        -17.67%
+ *France                          *Spain                                     107193.546            96891.877         -9.61%
+ *France                          *Sweden                                     10420.574             2084.222        -80.00%
+ *France                          Switzerland                                 34208.381            30711.958        -10.22%
+ *France                          Ukraine                                      9079.763             7481.930        -17.60%
+ *France                          United Kingdom                              27896.304            44986.187        +61.26%
+ *France                          USA                                        521427.876           565821.185         +8.51%
+ *Germany                         Azerbaijan                                  38025.284            32142.976        -15.47%
+ *Germany                         *Austria                                   412251.248           370395.135        -10.15%
+ *Germany                         Armenia                                     15608.077             3121.724        -80.00%
+ *Germany                         *Belgium                                   720661.411           720525.159         -0.02%
+ *Germany                         Brazil                                     276756.738           254249.420         -8.13%
+ *Germany                         *Bulgaria                                  107582.188            84481.557        -21.47%
+ *Germany                         Canada                                    1577198.793          1663484.982         +5.47%
+ *Germany                         China                                     9712017.587         10766164.844        +10.85%
+ *Germany                         Colombia                                    57675.991            46944.374        -18.61%
+ *Germany                         *Croatia                                    60323.676            43318.886        -28.19%
+ *Germany                         *Czechia                                   181914.287           161207.371        -11.38%
+ *Germany                         *Denmark                                   290093.150           213393.489        -26.44%
+ *Germany                         *Estonia                                    79339.235            65765.050        -17.11%
+ *Germany                         *Finland                                    28757.627             5751.581        -80.00%
+ *Germany                         *France                                    494899.304           477011.620         -3.61%
+ *Germany                         Georgia                                    110428.423           103384.917         -6.38%
+ *Germany                         China, Hong Kong SAR                        39973.900             7994.859        -80.00%
+ *Germany                         *Hungary                                    99493.353            71607.997        -28.03%
+ *Germany                         Indonesia                                  138310.822            93675.141        -32.27%
+ *Germany                         *Ireland                                   151141.870           134154.960        -11.24%
+ *Germany                         *Italy                                    1059722.847          1030523.477         -2.76%
+ *Germany                         Japan                                     1445851.466          1098153.012        -24.05%
+ *Germany                         Kazakhstan                                  42349.416            33882.905        -19.99%
+ *Germany                         Rep. of Korea                             2024845.495          1939062.725         -4.24%
+ *Germany                         Lebanon                                     47832.689             9720.356        -79.68%
+ *Germany                         *Latvia                                     76972.119            51216.311        -33.46%
+ *Germany                         *Lithuania                                 107763.151            81393.969        -24.47%
+ *Germany                         *Luxembourg                                145609.454           130336.177        -10.49%
+ *Germany                         Malaysia                                    47962.967             9593.312        -80.00%
+ *Germany                         Mexico                                     572831.850           465907.620        -18.67%
+ *Germany                         Morocco                                     29373.595            14543.888        -50.49%
+ *Germany                         *Netherlands                               687953.729           661423.709         -3.86%
+ *Germany                         *Poland                                    883588.517           887465.622         +0.44%
+ *Germany                         *Portugal                                  311865.781           278536.167        -10.69%
+ *Germany                         *Romania                                   255885.037           220151.574        -13.96%
+ *Germany                         India                                       59843.693            43534.372        -27.25%
+ *Germany                         Singapore                                   84780.071            16956.186        -80.00%
+ *Germany                         *Slovakia                                   58842.713            41400.442        -29.64%
+ *Germany                         *Slovenia                                  106370.729            83337.440        -21.65%
+ *Germany                         South Africa                               133230.426            73208.633        -45.05%
+ *Germany                         *Spain                                     550475.310           534928.745         -2.82%
+ *Germany                         *Sweden                                    259522.145            82872.328        -68.07%
+ *Germany                         Switzerland                                989125.090           964197.916         -2.52%
+ *Germany                         Thailand                                    32884.289             8888.987        -72.97%
+ *Germany                         Türkiye                                    539752.804           532338.304         -1.37%
+ *Germany                         Ukraine                                    200801.598           182863.815         -8.93%
+ *Germany                         United Kingdom                            2543570.769          2792550.805         +9.79%
+ *Germany                         USA                                      14928743.518         15233039.393         +2.04%
+ *Hungary                         *Austria                                    31427.067            11442.877        -63.59%
+ *Hungary                         *Belgium                                    11718.087             6750.638        -42.39%
+ *Hungary                         Brazil                                      75515.971            60703.219        -19.62%
+ *Hungary                         *Bulgaria                                   21138.711            15865.087        -24.95%
+ *Hungary                         Canada                                     183078.686           191673.826         +4.69%
+ *Hungary                         China                                      125872.988           221847.623        +76.25%
+ *Hungary                         Colombia                                     7019.242             1403.971        -80.00%
+ *Hungary                         *Czechia                                    11022.424             7658.726        -30.52%
+ *Hungary                         *France                                     34138.058            19461.390        -42.99%
+ *Hungary                         *Germany                                   399542.243           452646.171        +13.29%
+ *Hungary                         *Italy                                      73500.015            67749.402         -7.82%
+ *Hungary                         Japan                                       59322.178            36415.877        -38.61%
+ *Hungary                         Rep. of Korea                               17948.031             9651.416        -46.23%
+ *Hungary                         *Luxembourg                                  4350.901              870.547        -79.99%
+ *Hungary                         Mexico                                      40685.456            35794.429        -12.02%
+ *Hungary                         *Netherlands                                10292.856             6872.212        -33.23%
+ *Hungary                         *Poland                                     72750.681            70844.828         -2.62%
+ *Hungary                         *Romania                                    16300.003            11289.893        -30.74%
+ *Hungary                         *Slovakia                                    9567.514             2875.872        -69.94%
+ *Hungary                         *Slovenia                                    9380.761             6014.773        -35.88%
+ *Hungary                         South Africa                                 7101.390             3579.326        -49.60%
+ *Hungary                         *Spain                                      40978.577            37333.115         -8.90%
+ *Hungary                         *Sweden                                      5447.379             3930.455        -27.85%
+ *Hungary                         Switzerland                                118860.054           103886.597        -12.60%
+ *Hungary                         Ukraine                                     38217.007            24669.866        -35.45%
+ *Hungary                         United Kingdom                             125597.415           135243.580         +7.68%
+ *Hungary                         USA                                       1371179.265          1375477.241         +0.31%
+ *Ireland                         United Kingdom                               6215.222             6215.222         +0.00%
+ *Italy                           *Austria                                    11153.258             2259.426        -79.74%
+ *Italy                           *Belgium                                    44756.231            35308.124        -21.11%
+ *Italy                           *Bulgaria                                   17464.298             7829.958        -55.17%
+ *Italy                           Canada                                      46674.548            57447.006        +23.08%
+ *Italy                           China                                       68023.162            93553.354        +37.53%
+ *Italy                           *Croatia                                     5891.689             3128.412        -46.90%
+ *Italy                           *Czechia                                    13381.820             8513.649        -36.38%
+ *Italy                           *France                                    100594.565            79709.121        -20.76%
+ *Italy                           *Germany                                   179736.758           224711.966        +25.02%
+ *Italy                           China, Hong Kong SAR                        18817.613             5752.344        -69.43%
+ *Italy                           *Hungary                                     6745.599             1349.249        -80.00%
+ *Italy                           Japan                                      123494.530           125344.633         +1.50%
+ *Italy                           Rep. of Korea                               58139.338            54084.300         -6.97%
+ *Italy                           *Lithuania                                  12859.266             8755.286        -31.91%
+ *Italy                           *Luxembourg                                 10513.218             2107.387        -79.95%
+ *Italy                           Mexico                                      27058.240            32793.138        +21.19%
+ *Italy                           *Netherlands                                10222.393             7425.890        -27.36%
+ *Italy                           *Poland                                     46532.611            34952.151        -24.89%
+ *Italy                           *Romania                                     9501.289             6010.275        -36.74%
+ *Italy                           India                                        4512.587             1938.497        -57.04%
+ *Italy                           Singapore                                   10838.242             5091.332        -53.02%
+ *Italy                           *Slovakia                                    6993.440             3699.367        -47.10%
+ *Italy                           *Slovenia                                   12051.333             7612.966        -36.83%
+ *Italy                           *Spain                                      30482.875            16415.974        -46.15%
+ *Italy                           Switzerland                                 67316.960            47213.599        -29.86%
+ *Italy                           Thailand                                     4505.124              957.010        -78.76%
+ *Italy                           Türkiye                                     19333.492             5529.692        -71.40%
+ *Italy                           Ukraine                                      7383.098             4001.556        -45.80%
+ *Italy                           United Kingdom                              97323.929            93217.171         -4.22%
+ *Italy                           USA                                        707114.240           802702.913        +13.52%
+ *Latvia                          *Lithuania                                  36579.036            36579.036         +0.00%
+ *Lithuania                       *France                                      5325.803             6096.791        +14.48%
+ *Lithuania                       *Germany                                    10672.523             2134.506        -80.00%
+ *Lithuania                       *Latvia                                      4860.179            10065.473       +107.10%
+ *Lithuania                       *Poland                                      4765.199             7326.935        +53.76%
+ *Luxembourg                      *Belgium                                    22818.339             7387.506        -67.62%
+ *Luxembourg                      *France                                     13127.021            31092.112       +136.86%
+ *Luxembourg                      *Germany                                    11305.046             2261.010        -80.00%
+ *Luxembourg                      *Netherlands                                 6000.080            12509.858       +108.49%
+ *Netherlands                     *Austria                                     5514.760             1102.987        -80.00%
+ *Netherlands                     *Belgium                                    65062.791            13012.680        -80.00%
+ *Netherlands                     Canada                                      14348.399            16344.498        +13.91%
+ *Netherlands                     China                                       29045.508             8511.748        -70.70%
+ *Netherlands                     *Denmark                                     7501.385             1500.886        -79.99%
+ *Netherlands                     *France                                     11690.230             2338.088        -80.00%
+ *Netherlands                     *Germany                                   137080.064           303228.981       +121.21%
+ *Netherlands                     *Italy                                       5052.678             1010.575        -80.00%
+ *Netherlands                     Kazakhstan                                   4499.880             1250.315        -72.21%
+ *Netherlands                     Rep. of Korea                               21559.856            15865.604        -26.41%
+ *Netherlands                     *Lithuania                                   9832.243             1966.480        -80.00%
+ *Netherlands                     *Romania                                     4740.068             1131.512        -76.13%
+ *Netherlands                     Switzerland                                  4292.319              858.493        -80.00%
+ *Netherlands                     United Kingdom                              26713.620             5342.824        -80.00%
+ *Netherlands                     USA                                         54586.971            28055.100        -48.60%
+ *Poland                          *Czechia                                     5060.473             1012.095        -80.00%
+ *Poland                          *Germany                                    84299.542           180840.647       +114.52%
+ *Poland                          *Italy                                       4927.891              985.578        -80.00%
+ *Poland                          *Lithuania                                  90066.159            18013.232        -80.00%
+ *Poland                          *Netherlands                                 5989.930             1197.986        -80.00%
+ *Poland                          Switzerland                                  5713.340             1142.668        -80.00%
+ *Poland                          Ukraine                                      8918.588             1783.718        -80.00%
+ *Portugal                        *Denmark                                     4721.813             3926.688        -16.84%
+ *Portugal                        *France                                     59213.665            60445.472         +2.08%
+ *Portugal                        *Germany                                   123385.686           124643.869         +1.02%
+ *Portugal                        Japan                                       10330.411             6856.055        -33.63%
+ *Portugal                        *Poland                                      9812.220            10341.804         +5.40%
+ *Portugal                        South Africa                                10927.744             2862.566        -73.80%
+ *Portugal                        Switzerland                                 38109.817            38814.994         +1.85%
+ *Portugal                        United Kingdom                              71818.117            80428.025        +11.99%
+ *Romania                         *Austria                                    10292.152             8597.156        -16.47%
+ *Romania                         *Belgium                                    21434.240            21863.932         +2.00%
+ *Romania                         *France                                     35397.224            35443.098         +0.13%
+ *Romania                         *Germany                                    83233.202            78781.411         -5.35%
+ *Romania                         *Ireland                                     8183.896             6793.418        -16.99%
+ *Romania                         *Netherlands                                14707.728            14277.570         -2.92%
+ *Romania                         *Poland                                      5892.627             9058.524        +53.73%
+ *Romania                         *Spain                                       6035.156             3048.016        -49.50%
+ *Romania                         *Sweden                                     10458.765             8385.862        -19.82%
+ *Romania                         Ukraine                                     25718.226            22943.258        -10.79%
+ *Romania                         United Kingdom                              11956.338            24117.308       +101.71%
+ *Slovakia                        Azerbaijan                                  13675.224            10764.072        -21.29%
+ *Slovakia                        *Austria                                    16567.034            14255.290        -13.95%
+ *Slovakia                        *Belgium                                    96322.205           103029.814         +6.96%
+ *Slovakia                        Brazil                                      31697.437            31124.914         -1.81%
+ *Slovakia                        *Bulgaria                                   26748.289            21557.880        -19.40%
+ *Slovakia                        Canada                                      58497.109            86040.797        +47.09%
+ *Slovakia                        China                                     1949700.717          2372013.537        +21.66%
+ *Slovakia                        Colombia                                    46715.342            46114.303         -1.29%
+ *Slovakia                        *Croatia                                    22630.660            16753.002        -25.97%
+ *Slovakia                        *Czechia                                   319544.741           297625.652         -6.86%
+ *Slovakia                        *Estonia                                    31358.066            25895.294        -17.42%
+ *Slovakia                        *France                                     15826.328            18314.989        +15.72%
+ *Slovakia                        *Germany                                  2452701.064          2039793.735        -16.83%
+ *Slovakia                        *Hungary                                    59236.864            52340.008        -11.64%
+ *Slovakia                        *Ireland                                    22073.988            19998.056         -9.40%
+ *Slovakia                        *Italy                                      77387.838            80015.145         +3.39%
+ *Slovakia                        Japan                                       59073.790            36529.683        -38.16%
+ *Slovakia                        Kazakhstan                                  12277.592            13424.209         +9.34%
+ *Slovakia                        Rep. of Korea                              203681.546           182320.806        -10.49%
+ *Slovakia                        *Luxembourg                                  8821.822             6370.693        -27.78%
+ *Slovakia                        *Netherlands                                35537.592            38075.131         +7.14%
+ *Slovakia                        *Poland                                    267450.553           286104.785         +6.97%
+ *Slovakia                        *Portugal                                   15329.832            14542.694         -5.13%
+ *Slovakia                        *Romania                                    20798.013            18409.762        -11.48%
+ *Slovakia                        India                                       63721.022            45115.820        -29.20%
+ *Slovakia                        Singapore                                    8470.032             6067.234        -28.37%
+ *Slovakia                        *Slovenia                                    5363.532             1083.152        -79.81%
+ *Slovakia                        South Africa                                 7523.216             3123.127        -58.49%
+ *Slovakia                        *Spain                                     146398.670           147424.513         +0.70%
+ *Slovakia                        Switzerland                                 27115.846            30664.776        +13.09%
+ *Slovakia                        Türkiye                                    262421.829           291328.089        +11.02%
+ *Slovakia                        Ukraine                                     79386.723            77521.346         -2.35%
+ *Slovakia                        United Kingdom                             722357.591           783637.865         +8.48%
+ *Slovakia                        USA                                       1163552.527          1132584.461         -2.66%
+ *Slovenia                        *Bulgaria                                   12554.426            12157.288         -3.16%
+ *Slovenia                        *Croatia                                    14865.586            11698.794        -21.30%
+ *Slovenia                        *Finland                                    11311.987            10187.542         -9.94%
+ *Slovenia                        *France                                      6477.369             7127.719        +10.04%
+ *Slovenia                        *Germany                                    45586.023            47482.516         +4.16%
+ *Slovenia                        China, Hong Kong SAR                        12565.585             9928.030        -20.99%
+ *Slovenia                        *Netherlands                                 9832.182            11812.223        +20.14%
+ *Slovenia                        *Romania                                    14982.547            16169.441         +7.92%
+ *Slovenia                        *Spain                                      18077.706            19689.857         +8.92%
+ *Spain                           *Austria                                    16029.019            10593.718        -33.91%
+ *Spain                           *Belgium                                    24942.122            23713.982         -4.92%
+ *Spain                           *Bulgaria                                    6986.431             4540.332        -35.01%
+ *Spain                           Colombia                                     9962.692             2053.839        -79.38%
+ *Spain                           *Croatia                                    31958.401            11038.755        -65.46%
+ *Spain                           *Czechia                                    22480.161            14959.652        -33.45%
+ *Spain                           *Denmark                                   111698.004            80192.483        -28.21%
+ *Spain                           *Finland                                    11198.759             3841.646        -65.70%
+ *Spain                           *France                                    318716.959           296152.320         -7.08%
+ *Spain                           *Germany                                  1064746.717          1182064.142        +11.02%
+ *Spain                           *Hungary                                    15374.883             9759.090        -36.53%
+ *Spain                           *Ireland                                     4544.192             3478.224        -23.46%
+ *Spain                           *Italy                                     181416.685           160405.147        -11.58%
+ *Spain                           Japan                                       10994.080             9633.487        -12.38%
+ *Spain                           *Luxembourg                                  9431.787             2546.793        -73.00%
+ *Spain                           Mexico                                     366576.623           385358.949         +5.12%
+ *Spain                           Morocco                                      9053.636             2287.387        -74.74%
+ *Spain                           *Poland                                    102682.231            96267.703         -6.25%
+ *Spain                           *Portugal                                  111405.272            98721.328        -11.39%
+ *Spain                           *Slovakia                                   11632.510             6822.416        -41.35%
+ *Spain                           Switzerland                                 60665.249            53187.927        -12.33%
+ *Spain                           Ukraine                                      4425.086             2070.083        -53.22%
+ *Spain                           United Kingdom                              46007.620            60219.991        +30.89%
+ *Spain                           USA                                         83973.673           116993.398        +39.32%
+ *Sweden                          *Austria                                     9446.442             9673.164         +2.40%
+ *Sweden                          *Belgium                                    81181.437           146928.755        +80.99%
+ *Sweden                          Canada                                      59005.957            56347.383         -4.51%
+ *Sweden                          China                                      689631.751           782249.537        +13.43%
+ *Sweden                          *Czechia                                    50746.430            50184.467         -1.11%
+ *Sweden                          *Denmark                                    61515.885            58722.218         -4.54%
+ *Sweden                          *Estonia                                    22144.722            20753.087         -6.28%
+ *Sweden                          *Finland                                    36494.218            30733.767        -15.78%
+ *Sweden                          *France                                     12120.346            22262.030        +83.67%
+ *Sweden                          *Germany                                   386332.696           252120.064        -34.74%
+ *Sweden                          *Hungary                                    74815.150            64409.198        -13.91%
+ *Sweden                          *Italy                                       9975.392            11671.253        +17.00%
+ *Sweden                          Japan                                       21372.850             4274.607        -80.00%
+ *Sweden                          Rep. of Korea                               27280.097             9092.137        -66.67%
+ *Sweden                          *Latvia                                     12065.379            11256.510         -6.70%
+ *Sweden                          *Lithuania                                  16879.682            16593.395         -1.70%
+ *Sweden                          *Netherlands                                77073.040            91533.807        +18.76%
+ *Sweden                          *Poland                                    151047.030           172428.803        +14.16%
+ *Sweden                          *Romania                                     5918.874             5925.706         +0.12%
+ *Sweden                          India                                       17296.291            10480.689        -39.40%
+ *Sweden                          *Slovakia                                    6398.176             4930.163        -22.94%
+ *Sweden                          *Slovenia                                    7434.195             5786.089        -22.17%
+ *Sweden                          *Spain                                      48099.419            52446.590         +9.04%
+ *Sweden                          Türkiye                                    131369.683           157304.694        +19.74%
+ *Sweden                          Ukraine                                     25156.427            26534.542         +5.48%
+ *Sweden                          United Kingdom                             327502.515           366416.576        +11.88%
+ *Sweden                          USA                                       1967016.541          1894261.394         -3.70%
+
+===========================================================================================================================
+UTILITA DEI MEMBRI DELLA COALIZIONE
+===========================================================================================================================
+ Paese i                                          u_i(w^0)                u_i(w^NE)  Delta_u_i (%)
+ *Austria                           589259315789708.375000   591083930584064.375000         +0.31%
+ *Belgium                          1795889528466412.000000  1803936437238951.000000         +0.45%
+ *Bulgaria                            4903424582802.161133     4903765192949.298828         +0.01%
+ *Croatia                             6224729298027.726562     6225161688642.426758         +0.01%
+ *Czechia                          1538668320285568.500000  1538059889269637.750000         -0.04%
+ *Denmark                           200116268977370.281250   200319847621087.468750         +0.10%
+ *Estonia                           105937719483129.281250    57541161378873.523438        -45.68%
+ *Finland                           188170694792376.875000   188845740074946.343750         +0.36%
+ *France                            744707450796059.000000   749124988770365.750000         +0.59%
+ *Germany                         20958276244194748.000000 21017714613620176.000000         +0.28%
+ *Hungary                          1410806116109056.250000  1415911804587366.000000         +0.36%
+ *Ireland                             3040393806459.745117     3036226636008.661133         -0.14%
+ *Italy                             847612410589525.000000   849971332421076.750000         +0.28%
+ *Latvia                             15190449103785.966797    15199548441916.972656         +0.06%
+ *Lithuania                          11891603639791.574219    10066727400065.355469        -15.35%
+ *Luxembourg                         25061924513444.351562    20855604323960.625000        -16.78%
+ *Netherlands                       194213035598268.156250   187315937607240.437500         -3.55%
+ *Poland                             93158219167050.812500    82898166866752.968750        -11.01%
+ *Portugal                          157248088867502.687500   157521463892122.937500         +0.17%
+ *Romania                           109341443598446.906250   109476822853213.843750         +0.12%
+ *Slovakia                         4078468371572379.500000  4061202467521335.000000         -0.42%
+ *Slovenia                           64660509534094.500000    65026513111443.906250         +0.57%
+ *Spain                            1251896359890116.000000  1258549560998971.000000         +0.53%
+ *Sweden                           2099321416865673.000000  2082836414767106.250000         -0.79%
+
+===========================================================================================================================
+MOLTIPLICATORI DI LAGRANGE ALL'EQUILIBRIO
+===========================================================================================================================
+ Paese i                                 pi_i (centralita)            mu_i (budget)
+ *Austria                                -372330295.503388         500422051.049697
+ *Belgium                                 159024581.329451         465967492.010919
+ *Bulgaria                               1492693291.045436         250160474.266297
+ *Croatia                                1492701170.489140         250161794.782297
+ *Czechia                                 441919217.471666         440612876.189172
+ *Denmark                                 218339012.907918         458051178.829796
+ *Estonia                            26492576482519.011719         -13087584.973669
+ *Finland                                 170599682.083324         470982652.835163
+ *France                                   87595777.764074         462413106.684637
+ *Germany                                 352328038.007505         462564407.121497
+ *Hungary                                  94798559.568441         479003099.192377
+ *Ireland                               11303611924.778173         244257295.733773
+ *Italy                                  -351416527.032754         508769667.375261
+ *Latvia                              6949493464822.454102         207763108.395276
+ *Lithuania                             20792175123.003902         292406935.048534
+ *Luxembourg                            33017248846.229053         179664665.399291
+ *Netherlands                           -1117218460.622074         595786642.976493
+ *Poland                                -2023024299.538577         739681724.275017
+ *Portugal                                273991571.867361         450390746.138191
+ *Romania                                 339326198.907907         457613714.085973
+ *Slovakia                                626560144.309662         437863402.655325
+ *Slovenia                                517096033.768939         405835347.458969
+ *Spain                                   -21975077.097680         475724135.430466
+ *Sweden                                 1066849984.604417         418759498.179148
+===========================================================================================================================
+
+======================================================================================================================================
+MOLTIPLICATORI nu_ij DEI LOWER BOUND w_ij >= ell_ij (paper, eq. (21)-(22))
+======================================================================================================================================
+ Paese i                          Paese j                                        w_ij^NE                ell_ij                 nu_ij
+--------------------------------------------------------------------------------------------------------------------------------------
+ *Austria                         *Hungary                                      7294.327              7293.278          1.878256e+07
+ *Belgium                         *Czechia                                      2165.251              2162.880          1.367063e+07
+ *Belgium                         *Finland                                      1495.260              1495.218          7.172715e+07
+ *Czechia                         *Sweden                                       1178.640              1176.205          1.323285e+07
+ *Estonia                         *Lithuania                                   29660.885             29660.885          1.717320e+00
+ *France                          *Slovakia                                      858.767               858.686          4.246521e+07
+ *France                          *Sweden                                       2084.222              2084.115          2.984109e+07
+ *Germany                         Armenia                                       3121.724              3121.615          3.344236e+07
+ *Germany                         China, Hong Kong SAR                          7994.859              7994.780          3.780686e+07
+ *Germany                         *Finland                                      5751.581              5751.525          5.202110e+07
+ *Germany                         Malaysia                                      9593.312              9592.593          1.005977e+07
+ *Germany                         Singapore                                    16956.186             16956.014          1.908742e+07
+ *Hungary                         Colombia                                      1403.971              1403.848          3.220244e+07
+ *Hungary                         *Luxembourg                                    870.547               870.180          3.426422e+07
+ *Italy                           *Hungary                                      1349.249              1349.120          5.025838e+07
+ *Italy                           *Luxembourg                                   2107.387              2102.644          2.013230e+07
+ *Lithuania                       *Germany                                      2134.506              2134.505          3.114126e+09
+ *Luxembourg                      *Germany                                      2261.010              2261.009          4.974264e+09
+ *Netherlands                     *Austria                                      1102.987              1102.952          1.146344e+08
+ *Netherlands                     *Belgium                                     13012.680             13012.558          4.945683e+07
+ *Netherlands                     *Denmark                                      1500.886              1500.277          4.040081e+07
+ *Netherlands                     *France                                       2338.088              2338.046          9.972562e+07
+ *Netherlands                     *Italy                                        1010.575              1010.536          1.035062e+08
+ *Netherlands                     *Lithuania                                    1966.480              1966.449          1.263037e+08
+ *Netherlands                     Switzerland                                    858.493               858.464          1.325899e+08
+ *Netherlands                     United Kingdom                                5342.824              5342.724          5.418991e+07
+ *Poland                          *Czechia                                      1012.095              1012.095          1.015954e+08
+ *Poland                          *Italy                                         985.578               985.578          1.798795e+08
+ *Poland                          *Lithuania                                   18013.232             18013.232          9.661913e-04
+ *Poland                          *Netherlands                                  1197.986              1197.986          2.426929e+08
+ *Poland                          Switzerland                                   1142.668              1142.668          9.729209e+07
+ *Poland                          Ukraine                                       1783.718              1783.718          2.348627e+08
+ *Slovakia                        *Slovenia                                     1083.152              1072.706          1.392770e+07
+ *Sweden                          Japan                                         4274.607              4274.570          8.171985e+07
+======================================================================================================================================
+
+====================================================================================================
+CENTRALITY VECTORS - EXPERIMENT 3.1 (* = member of the coalition)
+ c^target = c^* (solution of the target-centrality MIQP, closest implementable vector to c^des)
+====================================================================================================
+ Country                                              c0          c^target
+  Azerbaijan                                7.243712e-05      7.217722e-05
+ *Austria                                   6.728138e-03      7.620485e-03
+  Armenia                                   7.327667e-12      7.301376e-12
+ *Belgium                                   1.421892e-02      1.450763e-02
+  Brazil                                    1.502818e-03      1.508352e-03
+ *Bulgaria                                  1.197434e-04      1.193138e-04
+  Canada                                    8.608719e-02      8.605406e-02
+  China                                     3.082897e-02      3.084494e-02
+  Colombia                                  3.949623e-04      3.947462e-04
+ *Croatia                                   1.520094e-04      1.514640e-04
+ *Czechia                                   1.290998e-02      1.181497e-02
+ *Denmark                                   3.502454e-03      3.546686e-03
+ *Estonia                                   1.433549e-06      6.575294e-08
+ *Finland                                   3.228265e-03      3.280944e-03
+ *France                                    5.314597e-03      6.185567e-03
+  Georgia                                   3.244085e-07      3.232446e-07
+ *Germany                                   1.681935e-01      1.675900e-01
+  China, Hong Kong SAR                      3.070720e-05      3.072310e-05
+ *Hungary                                   1.662424e-02      1.716156e-02
+  Indonesia                                 4.561730e-06      4.653727e-06
+ *Ireland                                   9.758269e-06      9.755477e-06
+ *Italy                                     9.399946e-03      1.067309e-02
+  Japan                                     1.396962e-01      1.397050e-01
+  Kazakhstan                                1.674350e-11      1.668342e-11
+  Rep. of Korea                             8.165579e-02      8.162750e-02
+  Lebanon                                   3.153897e-07      3.236770e-07
+ *Latvia                                    3.528624e-07      7.943449e-08
+ *Lithuania                                 1.328041e-04      2.989615e-05
+ *Luxembourg                                1.678064e-04      5.301144e-05
+  Malaysia                                  8.692267e-06      8.688040e-06
+  Mexico                                    1.944618e-01      1.943554e-01
+  Morocco                                   5.637202e-04      5.735425e-04
+ *Netherlands                               2.422334e-03      4.107707e-03
+ *Poland                                    1.040039e-03      2.203485e-03
+ *Portugal                                  1.764731e-03      1.747350e-03
+ *Romania                                   1.103405e-03      1.062133e-03
+  Russian Federation                        2.305705e-08      2.297432e-08
+  India                                     2.202634e-03      2.201469e-03
+  Singapore                                 1.744998e-09      1.780190e-09
+ *Slovakia                                  4.574841e-02      4.128996e-02
+ *Slovenia                                  5.906756e-04      6.189155e-04
+  South Africa                              1.801764e-02      1.799634e-02
+ *Spain                                     1.931124e-02      2.114088e-02
+ *Sweden                                    2.025764e-02      1.821460e-02
+  Switzerland                               2.242089e-04      2.256380e-04
+  Thailand                                  2.959733e-03      2.958279e-03
+  Türkiye                                   2.808451e-04      2.882247e-04
+  Ukraine                                   1.713703e-05      1.876068e-05
+  United Kingdom                            2.161497e-02      2.160878e-02
+  USA                                       8.643192e-02      8.639251e-02
+====================================================================================================
